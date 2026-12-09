@@ -6,7 +6,7 @@
   <title>マビノギモバイル 大剣戦士 スキル相関図</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-        :root {
+    :root {
       --background: #F8FAFC;
       --foreground: #0F172A;
       --card: #FFFFFF;
@@ -19,18 +19,6 @@
       --link: #2563EB;
     }
     .skill-node { cursor: pointer; transition: transform 0.18s ease, opacity 0.18s ease; }
-        :root {
-      --background: #F8FAFC;
-      --foreground: #0F172A;
-      --card: #FFFFFF;
-      --card-border: #E2E8F0;
-      --border: #CBD5E1;
-      --muted-foreground: #475569;
-      --primary: #2563EB;
-      --primary-foreground: #FFFFFF;
-      --accent: #F1F5F9;
-      --link: #2563EB;
-    }
     .skill-node:hover { filter: brightness(1.08); }
     .rel-path { transition: opacity 0.2s ease, stroke-width 0.2s ease; }
     .dimmed { opacity: 0.14 !important; }
@@ -611,19 +599,7 @@
         }
       });
 
-      document.querySelectorAll("    :root {
-      --background: #F8FAFC;
-      --foreground: #0F172A;
-      --card: #FFFFFF;
-      --card-border: #E2E8F0;
-      --border: #CBD5E1;
-      --muted-foreground: #475569;
-      --primary: #2563EB;
-      --primary-foreground: #FFFFFF;
-      --accent: #F1F5F9;
-      --link: #2563EB;
-    }
-    .skill-node").forEach(node => {
+      document.querySelectorAll(".skill-node").forEach(node => {
         if (connectedNodes.has(node.dataset.skill)) {
           node.classList.remove("dimmed");
         } else {
@@ -636,19 +612,7 @@
       selectedSkill = null;
       btnResetSelect.classList.add("hidden");
       document.querySelectorAll(".rel-path").forEach(p => p.classList.remove("dimmed", "highlighted"));
-      document.querySelectorAll("    :root {
-      --background: #F8FAFC;
-      --foreground: #0F172A;
-      --card: #FFFFFF;
-      --card-border: #E2E8F0;
-      --border: #CBD5E1;
-      --muted-foreground: #475569;
-      --primary: #2563EB;
-      --primary-foreground: #FFFFFF;
-      --accent: #F1F5F9;
-      --link: #2563EB;
-    }
-    .skill-node").forEach(n => n.classList.remove("dimmed"));
+      document.querySelectorAll(".skill-node").forEach(n => n.classList.remove("dimmed"));
       document.getElementById("detailBadge").textContent = "概要";
       document.getElementById("detailPos").textContent = "コンパクト9グループ";
       document.getElementById("detailTitle").textContent = "スキルアイコンをクリックして詳細を確認";
@@ -657,19 +621,7 @@
       document.getElementById("detailLinksBox").classList.add("hidden");
     }
 
-    document.querySelectorAll("    :root {
-      --background: #F8FAFC;
-      --foreground: #0F172A;
-      --card: #FFFFFF;
-      --card-border: #E2E8F0;
-      --border: #CBD5E1;
-      --muted-foreground: #475569;
-      --primary: #2563EB;
-      --primary-foreground: #FFFFFF;
-      --accent: #F1F5F9;
-      --link: #2563EB;
-    }
-    .skill-node").forEach(node => {
+    document.querySelectorAll(".skill-node").forEach(node => {
       node.addEventListener("click", () => selectSkill(node.dataset.skill));
     });
     btnResetSelect.addEventListener("click", clearSelection);
