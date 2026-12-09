@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>マビノギモバイル 大剣戦士 スキル相関図</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+        :root {
+      --background: #F8FAFC;
+      --foreground: #0F172A;
+      --card: #FFFFFF;
+      --card-border: #E2E8F0;
+      --border: #CBD5E1;
+      --muted-foreground: #475569;
+      --primary: #2563EB;
+      --primary-foreground: #FFFFFF;
+      --accent: #F1F5F9;
+      --link: #2563EB;
+    }
+    .skill-node { cursor: pointer; transition: transform 0.18s ease, opacity 0.18s ease; }
+        :root {
+      --background: #F8FAFC;
+      --foreground: #0F172A;
+      --card: #FFFFFF;
+      --card-border: #E2E8F0;
+      --border: #CBD5E1;
+      --muted-foreground: #475569;
+      --primary: #2563EB;
+      --primary-foreground: #FFFFFF;
+      --accent: #F1F5F9;
+      --link: #2563EB;
+    }
+    .skill-node:hover { filter: brightness(1.08); }
+    .rel-path { transition: opacity 0.2s ease, stroke-width 0.2s ease; }
+    .dimmed { opacity: 0.14 !important; }
+    .highlighted { opacity: 1 !important; stroke-width: 4 !important; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+  <div class="max-w-7xl mx-auto px-4 py-5 space-y-4">
+    <!-- Header -->
+    <header class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[var(--border)]">
+      <div>
+        <h1 class="text-lg font-bold tracking-tight">マビノギモバイル「大剣戦士」アクティブ＋究極技 相関図（コンパクト版）</h1>
+        <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
+          周辺アイコンと中央ハブを近づけて全体を引き締めた9グループ配置（R=340 / 1100×1100）。クリックで詳細・関連線ハイライト、SVGダウンロードが可能です。
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="btnModeFull" type="button"
+          class="px-3 py-1.5 rounded-md text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] border border-[var(--border)] cursor-pointer">
+          相関図プレビュー
+        </button>
+        <button id="btnModeBlank" type="button"
+          class="px-3 py-1.5 rounded-md text-xs font-semibold bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] cursor-pointer">
+          書き込み用ベース（矢印なし）
+        </button>
+        <button id="btnCanvasBg" type="button"
+          class="px-3 py-1.5 rounded-md text-xs font-medium bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] cursor-pointer">
+          キャンバス: 白地
+        </button>
+        <button id="btnDownloadSvg" type="button"
+          class="px-3 py-1.5 rounded-md text-xs font-semibold bg-[var(--accent)] text-[var(--foreground)] border border-[var(--border)] cursor-pointer">
+          SVGをダウンロード
+        </button>
+      </div>
+    </header>
+
+    <!-- Layer Toggles -->
+    <section class="flex flex-wrap items-center gap-2 bg-[var(--card)] border border-[var(--card-border)] rounded-lg px-3 py-2.5 text-xs">
+      <span class="font-semibold text-[var(--muted-foreground)] mr-1">表示レイヤー:</span>
+      <label class="inline-flex items-center gap-1.5 cursor-pointer select-none px-2 py-1 rounded border border-[var(--border)]">
+        <input type="checkbox" id="chkStance" checked class="accent-blue-600" />
+        <span class="inline-block w-2.5 h-2.5 rounded-full bg-blue-600"></span>
+        <span>構え連携</span>
+      </label>
+      <label class="inline-flex items-center gap-1.5 cursor-pointer select-none px-2 py-1 rounded border border-[var(--border)]">
+        <input type="checkbox" id="chkTempo" checked class="accent-amber-600" />
+        <span class="inline-block w-2.5 h-2.5 rounded-full bg-amber-600"></span>
+        <span>テンポ蓄積・消費</span>
+      </label>
+      <label class="inline-flex items-center gap-1.5 cursor-pointer select-none px-2 py-1 rounded border border-[var(--border)]">
+        <input type="checkbox" id="chkSynergy" checked class="accent-red-600" />
+        <span class="inline-block w-2.5 h-2.5 rounded-full bg-red-600"></span>
+        <span>火力・デバフ連携</span>
+      </label>
+      <label class="inline-flex items-center gap-1.5 cursor-pointer select-none px-2 py-1 rounded border border-[var(--border)]">
+        <input type="checkbox" id="chkGuides" checked class="accent-slate-600" />
+        <span>配置ガイド・中央ハブ</span>
+      </label>
+      <button id="btnResetSelect" type="button" class="ml-auto text-xs text-[var(--link)] hover:underline cursor-pointer hidden">
+        選択解除
+      </button>
+    </section>
+
+    <!-- Main Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+      <!-- SVG Canvas -->
+      <div class="lg:col-span-8 bg-[var(--card)] border border-[var(--card-border)] rounded-xl p-2 sm:p-4 overflow-hidden">
+        <div class="w-full max-w-[720px] mx-auto">
+          <svg id="diagramSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 1100" class="w-full h-auto rounded-lg shadow-sm">
+            <defs>
+              <linearGradient id="grad-basic" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#1E3A8A"/>
+                <stop offset="100%" stop-color="#2563EB"/>
+              </linearGradient>
+              <linearGradient id="grad-tempo0" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#9A3412"/>
+                <stop offset="100%" stop-color="#EA580C"/>
+              </linearGradient>
+              <linearGradient id="grad-greatsword" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#7F1D1D"/>
+                <stop offset="100%" stop-color="#DC2626"/>
+              </linearGradient>
+              <linearGradient id="grad-ult" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#4C1D95"/>
+                <stop offset="100%" stop-color="#7C3AED"/>
+              </linearGradient>
+              <linearGradient id="grad-hub" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFFBEB"/>
+                <stop offset="100%" stop-color="#FEF3C7"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Background -->
+            <g id="Layer_Background">
+              <rect id="bgRect" x="0" y="0" width="1100" height="1100" fill="#FFFFFF"/>
+              <text id="titleText" x="36" y="48" font-family="'Yu Gothic UI', 'Meiryo', sans-serif" font-size="28" font-weight="700" fill="#0F172A">マビノギモバイル 大剣戦士 アクティブ＋究極技 相関図</text>
+              <text id="subtitleText" x="36" y="72" font-family="'Yu Gothic UI', 'Meiryo', sans-serif" font-size="15" fill="#64748B">Mabinogi Mobile — Greatsword Warrior Skills (Compact 9-Group Layout, Tempo 0–3)</text>
+            </g>
+
+            <!-- Guides -->
+            <g id="Layer_Guides">
+              <g id="radialLines" stroke="#F1F5F9" stroke-width="1">
+                <line x1="550" y1="550" x2="550" y2="210"/>
+                <line x1="550" y1="550" x2="768.6" y2="289.6"/>
+                <line x1="550" y1="550" x2="875" y2="491"/>
+                <line x1="550" y1="550" x2="844.4" y2="720"/>
+                <line x1="550" y1="550" x2="666.3" y2="869.5"/>
+                <line x1="550" y1="550" x2="433.7" y2="869.5"/>
+                <line x1="550" y1="550" x2="255.6" y2="720"/>
+                <line x1="550" y1="550" x2="215.2" y2="491"/>
+                <line x1="550" y1="550" x2="331.4" y2="289.6"/>
+              </g>
+              <g id="Center_Hub" class="skill-node" data-skill="hub">
+                <circle cx="550" cy="550" r="94" fill="url(#grad-hub)" stroke="#D97706" stroke-width="2.8"/>
+                <circle cx="550" cy="550" r="85" fill="none" stroke="#F59E0B" stroke-width="1.1" stroke-dasharray="4 3"/>
+                <text x="550" y="528" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', sans-serif" font-size="24" font-weight="700" fill="#92400E">戦闘テンポ</text>
+                <text x="550" y="554" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', sans-serif" font-size="17" font-weight="600" fill="#B45309">0 → 最大 3 段階</text>
+                <line x1="490" y1="568" x2="610" y2="568" stroke="#F59E0B" stroke-width="1"/>
+                <text x="550" y="590" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', sans-serif" font-size="16" font-weight="600" fill="#475569">構え：前 / 後ろ</text>
+              </g>
+            </g>
+
+            <!-- Relations -->
+            <g id="Layer_Relations"><!-- Stance Flow (Blue) --><g id="Rel_Stance" fill="none" stroke="#2563EB" stroke-width="2.5" stroke-linecap="round"><!-- S1 -> S4 --><path d="M 588.0 262.0 Q 765.0 445.0 812.2 652.2" fill="none" stroke="#2563EB" stroke-width="2.5" stroke-linecap="round" class="rel-path" data-nodes="spinning,slashdown" /><polygon points="814.0,660.0 805.7,648.5 811.9,650.7 816.5,646.1" fill="#2563EB" stroke="none" class="rel-path" data-nodes="spinning,slashdown" /><!-- S4 -> S2 --><path d="M 830.0 658.0 Q 785.0 505.0 774.6 362.0" fill="none" stroke="#2563EB" stroke-width="2.5" stroke-linecap="round" class="rel-path" data-nodes="slashdown,rising" /><polygon points="774.0,354.0 780.4,366.6 774.7,363.5 769.5,367.4" fill="#2563EB" stroke="none" class="rel-path" data-nodes="slashdown,rising" /><!-- S4 -> S3下 ストンプ --><path d="M 858.0 658.0 Q 876.0 610.0 874.6 592.0" stroke-dasharray="6 4" fill="none" stroke="#2563EB" stroke-width="2.5" stroke-linecap="round" class="rel-path" data-nodes="slashdown,stomp" /><polygon points="874.0,584.0 880.5,596.5 874.7,593.5 869.5,597.4" fill="#2563EB" stroke="none" class="rel-path" data-nodes="slashdown,stomp" /><!-- S3上 <-> S3下 --><path d="M 828.1 466.0 Q 814.0 491.0 828.1 516.0" fill="none" stroke="#2563EB" stroke-width="2.5" stroke-linecap="round" class="rel-path" data-nodes="shoulder,stomp" /><polygon points="832.0,459.0 830.4,473.0 827.3,467.3 820.8,467.6" fill="#2563EB" stroke="none" class="rel-path" data-nodes="shoulder,stomp" /><polygon points="832.0,523.0 820.8,514.4 827.3,514.7 830.4,509.0" fill="#2563EB" stroke="none" class="rel-path" data-nodes="shoulder,stomp" /></g><!-- Tempo Accumulation & Consumption (Amber) --><g id="Rel_Tempo" fill="none" stroke="#D97706" stroke-width="2.5" stroke-linecap="round"><!-- S1 -> Hub --><path d="M 550.0 274.0 Q 540.0 365.0 549.1 446.1" fill="none" stroke="#D97706" stroke-width="2.5" stroke-linecap="round" class="rel-path" data-nodes="spinning,hub" /><polygon points="550.0,454.0 543.1,441.7 548.9,444.6 554.0,440.5" fill="#D97706" stroke="none" class="rel-path" data-nodes="spinning,hub" /><!-- S2 -> Hub --><path d="M 728.0 338.0 Q 665.0 415.0 617.2 471.9" fill="none" stroke="#D97706" stroke-width="2.5" stroke-linecap="round" class="rel-path" data-nodes="rising,hub" /><polygon points="612.0,478.0 616.2,464.5 618.1,470.7 624.6,471.6" fill="#D97706" stroke="none" class="rel-path" data-nodes="rising,hub" /><!-- S3下 ストンプ -> Hub --><path d="M 828.0 541.0 Q 730.0 546.0 654.0 548.7" fill="none" stroke="#D97706" stroke-width="2.5" stroke-linecap="round" class="rel-path" data-nodes="stomp,hub" /><polygon points="646.0,549.0 658.8,543.0 655.5,548.7 659.2,554.0" fill="#D97706" stroke="none" class="rel-path" data-nodes="stomp,hub" /><!-- S4 -> Hub --><path d="M 788.0 688.0 Q 700.0 638.0 638.9 602.1" fill="none" stroke="#D97706" stroke-width="2.5" stroke-linecap="round" class="rel-path" data-nodes="slashdown,hub" /><polygon points="632.0,598.0 646.0,599.9 640.2,602.8 640.4,609.3" fill="#D97706" stroke="none" class="rel-path" data-nodes="slashdown,hub" /><!-- S5-0 生気爆発 -> Hub --><path d="M 644.0 810.0 Q 610.0 720.0 586.5 647.6" fill="none" stroke="#D97706" stroke-width="2.5" stroke-linecap="round" class="rel-path" data-nodes="vitality,hub" /><polygon points="584.0,640.0 593.2,650.7 586.9,649.0 582.8,654.1" fill="#D97706" stroke="none" class="rel-path" data-nodes="vitality,hub" /><!-- ULT -> Hub --><path d="M 372.0 338.0 Q 435.0 415.0 482.8 471.9" fill="none" stroke="#D97706" stroke-width="2.5" stroke-linecap="round" class="rel-path" data-nodes="ult,hub" /><polygon points="488.0,478.0 475.4,471.6 481.9,470.7 483.8,464.5" fill="#D97706" stroke="none" class="rel-path" data-nodes="ult,hub" /><!-- Hub -> S5-1 --><path d="M 518.0 640.0 Q 485.0 725.0 458.6 800.4" stroke-width="2.9" fill="none" stroke="#D97706" stroke-linecap="round" class="rel-path" data-nodes="hub,land" /><polygon points="456.0,808.0 455.1,793.9 459.1,799.0 465.5,797.5" fill="#D97706" stroke="none" class="rel-path" data-nodes="hub,land" /><!-- Hub -> S5-2 --><path d="M 468.0 598.0 Q 390.0 642.0 320.9 682.0" stroke-width="2.9" fill="none" stroke="#D97706" stroke-linecap="round" class="rel-path" data-nodes="hub,heart" /><polygon points="314.0,686.0 322.5,674.7 322.2,681.2 328.0,684.2" fill="#D97706" stroke="none" class="rel-path" data-nodes="hub,heart" /><!-- Hub -> S5-3 --><path d="M 456.0 534.0 Q 360.0 516.0 287.9 503.4" stroke-width="3.2" fill="none" stroke="#D97706" stroke-linecap="round" class="rel-path" data-nodes="hub,wind" /><polygon points="280.0,502.0 293.8,498.8 289.4,503.6 291.9,509.7" fill="#D97706" stroke="none" class="rel-path" data-nodes="hub,wind" /><g id="Tempo_Gain_Badges" font-family="'Yu Gothic UI', 'Meiryo', sans-serif"><g class="rel-path" data-nodes="spinning,hub"><rect x="523" y="349" width="44" height="26" rx="13" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8" /><text x="545" y="368" text-anchor="middle" font-size="16" font-weight="700" fill="#B45309" stroke="none">+1</text></g><g class="rel-path" data-nodes="rising,hub"><rect x="647" y="397" width="44" height="26" rx="13" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8" /><text x="669" y="416" text-anchor="middle" font-size="16" font-weight="700" fill="#B45309" stroke="none">+1</text></g><g class="rel-path" data-nodes="stomp,hub"><rect x="714" y="532" width="44" height="26" rx="13" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8" /><text x="736" y="551" text-anchor="middle" font-size="16" font-weight="700" fill="#B45309" stroke="none">+1</text></g><g class="rel-path" data-nodes="slashdown,hub"><rect x="685" y="629" width="44" height="26" rx="13" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8" /><text x="707" y="648" text-anchor="middle" font-size="16" font-weight="700" fill="#B45309" stroke="none">+1</text></g><g class="rel-path" data-nodes="vitality,hub"><rect x="569" y="711" width="88" height="26" rx="13" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8" /><text x="613" y="730" text-anchor="middle" font-size="16" font-weight="700" fill="#B45309" stroke="none">MAX (+3)</text></g><g class="rel-path" data-nodes="ult,hub"><rect x="387" y="397" width="88" height="26" rx="13" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8" /><text x="431" y="416" text-anchor="middle" font-size="16" font-weight="700" fill="#B45309" stroke="none">MAX (+3)</text></g></g></g><!-- Damage / Debuff Synergy (Red) --><g id="Rel_Synergy" fill="none" stroke="#DC2626" stroke-width="2.6" stroke-linecap="round"><!-- S5-0 生気爆発 -> S5-3 ウィンドスラッシュ --><path d="M 614.0 833.0 Q 410.0 710.0 273.0 536.3" stroke-dasharray="7 5" fill="none" stroke="#EA580C" stroke-width="2.8" stroke-linecap="round" class="rel-path" data-nodes="vitality,wind" /><polygon points="268.0,530.0 280.4,536.8 273.9,537.5 271.7,543.6" fill="#EA580C" stroke="none" class="rel-path" data-nodes="vitality,wind" /><!-- ULT 必死の一撃 -> S5-3 ウィンドスラッシュ --><path d="M 296.0 340.0 Q 250.0 390.0 235.2 424.6" fill="none" stroke="#DC2626" stroke-width="2.6" stroke-linecap="round" class="rel-path" data-nodes="ult,wind" /><polygon points="232.0,432.0 232.1,417.9 235.7,423.3 242.2,422.2" fill="#DC2626" stroke="none" class="rel-path" data-nodes="ult,wind" /><!-- S4 斬り下ろし -> S5-2 心臓突き --><path d="M 784.0 742.0 Q 550.0 816.0 325.6 744.4" fill="none" stroke="#DC2626" stroke-width="2.8" stroke-linecap="round" class="rel-path" data-nodes="slashdown,heart" /><polygon points="318.0,742.0 332.1,740.7 327.1,744.9 328.7,751.2" fill="#DC2626" stroke="none" class="rel-path" data-nodes="slashdown,heart" /><g class="rel-path" data-nodes="slashdown,heart" font-family="'Yu Gothic UI', 'Meiryo', sans-serif"><rect x="452" y="765" width="196" height="28" rx="14" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.8" /><text x="550" y="784" text-anchor="middle" font-size="15" font-weight="700" fill="#B91C1C" stroke="none">S1→S4→心臓突き連携</text></g></g></g>
+
+            <!-- 9 Groups / 10 Skill Icons -->
+            <g id="Layer_Skill_Icons">
+              <!-- G1: S1 スピニングスラッシュ -->
+              <g id="Icon_S1_SpinningSlash" class="skill-node" data-skill="spinning" transform="translate(550, 210)">
+                <circle cx="0" cy="0" r="56" fill="url(#grad-basic)" stroke="#93C5FD" stroke-width="3"/>
+                <circle cx="0" cy="0" r="49" fill="none" stroke="#DBEAFE" stroke-width="1.1" opacity="0.6"/>
+                <g transform="scale(0.86)">
+                  <path d="M -26 -14 A 30 30 0 1 1 18 24" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/>
+                  <path d="M 26 14 A 30 30 0 0 1 -18 -24" fill="none" stroke="#93C5FD" stroke-width="3.5" stroke-linecap="round"/>
+                  <polygon points="-24,24 22,-22 28,-16 -18,30" fill="#FFFFFF"/>
+                  <polygon points="22,-22 30,-28 28,-16" fill="#FDE047"/>
+                </g>
+              </g>
+
+              <!-- G2: S2 ライジングスマッシュ -->
+              <g id="Icon_S2_RisingSmash" class="skill-node" data-skill="rising" transform="translate(768.6, 289.6)">
+                <circle cx="0" cy="0" r="56" fill="url(#grad-basic)" stroke="#93C5FD" stroke-width="3"/>
+                <circle cx="0" cy="0" r="49" fill="none" stroke="#DBEAFE" stroke-width="1.1" opacity="0.6"/>
+                <g transform="scale(0.86)">
+                  <path d="M -24 26 Q -10 -12 22 -28" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+                  <polygon points="22,-28 8,-28 24,-12" fill="#FDE047"/>
+                  <path d="M -26 6 Q -6 -22 14 -32" fill="none" stroke="#93C5FD" stroke-width="2.5" stroke-linecap="round"/>
+                </g>
+              </g>
+
+              <!-- G3: S3 構えで変化（上下2円） -->
+              <g id="Group_S3_StancePair">
+                <rect id="s3Capsule" x="823" y="391" width="104" height="200" rx="52" fill="#EFF6FF" fill-opacity="0.55" stroke="#93C5FD" stroke-width="1.6" stroke-dasharray="5 4"/>
+                <text x="875" y="497" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', sans-serif" font-size="18" font-weight="700" fill="#2563EB">⇅</text>
+
+                <g id="Icon_S3_ShoulderTackle" class="skill-node" data-skill="shoulder" transform="translate(875, 443)">
+                  <circle cx="0" cy="0" r="40" fill="url(#grad-basic)" stroke="#93C5FD" stroke-width="2.8"/>
+                  <circle cx="0" cy="0" r="34" fill="none" stroke="#DBEAFE" stroke-width="1" opacity="0.6"/>
+                  <g transform="scale(0.86)">
+                    <path d="M -6 -17 L 13 -9 L 16 9 L -3 18 L -8 0 Z" fill="#FFFFFF"/>
+                    <line x1="-22" y1="-8" x2="-9" y2="-8" stroke="#93C5FD" stroke-width="3" stroke-linecap="round"/>
+                    <line x1="-25" y1="0" x2="-12" y2="0" stroke="#FDE047" stroke-width="3" stroke-linecap="round"/>
+                    <line x1="-22" y1="8" x2="-9" y2="8" stroke="#93C5FD" stroke-width="3" stroke-linecap="round"/>
+                  </g>
+                </g>
+
+                <g id="Icon_S3_Stomp" class="skill-node" data-skill="stomp" transform="translate(875, 539)">
+                  <circle cx="0" cy="0" r="40" fill="url(#grad-basic)" stroke="#93C5FD" stroke-width="2.8"/>
+                  <circle cx="0" cy="0" r="34" fill="none" stroke="#DBEAFE" stroke-width="1" opacity="0.6"/>
+                  <g transform="scale(0.86)">
+                    <path d="M -7 -21 L 6 -21 L 6 3 L 16 3 L 16 10 L -8 10 Z" fill="#FFFFFF"/>
+                    <ellipse cx="0" cy="17" rx="21" ry="6" fill="none" stroke="#FDE047" stroke-width="2.5"/>
+                    <ellipse cx="0" cy="17" rx="12" ry="3" fill="none" stroke="#93C5FD" stroke-width="1.8"/>
+                  </g>
+                </g>
+              </g>
+
+              <!-- G4: S4 斬り下ろし -->
+              <g id="Icon_S4_SlashDown" class="skill-node" data-skill="slashdown" transform="translate(844.4, 720)">
+                <circle cx="0" cy="0" r="56" fill="url(#grad-basic)" stroke="#93C5FD" stroke-width="3"/>
+                <circle cx="0" cy="0" r="49" fill="none" stroke="#DBEAFE" stroke-width="1.1" opacity="0.6"/>
+                <g transform="scale(0.86)">
+                  <path d="M 0 -34 L 5 18 L 0 28 L -5 18 Z" fill="#FFFFFF"/>
+                  <rect x="-12" y="-22" width="24" height="5" rx="2" fill="#93C5FD"/>
+                  <path d="M -24 22 Q 0 36 24 22" fill="none" stroke="#FDE047" stroke-width="3.5" stroke-linecap="round"/>
+                </g>
+              </g>
+
+              <!-- G5: S5-0 生気爆発 -->
+              <g id="Icon_S5_VitalityBurst" class="skill-node" data-skill="vitality" transform="translate(666.3, 869.5)">
+                <circle cx="0" cy="0" r="56" fill="url(#grad-tempo0)" stroke="#FDBA74" stroke-width="3"/>
+                <circle cx="0" cy="0" r="49" fill="none" stroke="#FFEDD5" stroke-width="1.1" opacity="0.7"/>
+                <g transform="scale(0.86)">
+                  <circle cx="0" cy="0" r="14" fill="#FDE047"/>
+                  <path d="M 0 -32 L 5 -18 L -5 -18 Z M 0 32 L 5 18 L -5 18 Z M -32 0 L -18 -5 L -18 5 Z M 32 0 L 18 -5 L 18 5 Z" fill="#FFFFFF"/>
+                  <path d="M -22 -22 L -11 -15 L -15 -11 Z M 22 -22 L 15 -11 L 11 -15 Z M -22 22 L -15 11 L -11 15 Z M 22 22 L 11 15 L 15 11 Z" fill="#FDE047"/>
+                </g>
+              </g>
+
+              <!-- G6: S5-1 ランドスラッシュ -->
+              <g id="Icon_S5_LandSlash" class="skill-node" data-skill="land" transform="translate(433.7, 869.5)">
+                <circle cx="0" cy="0" r="56" fill="url(#grad-greatsword)" stroke="#FCA5A5" stroke-width="3"/>
+                <circle cx="0" cy="0" r="49" fill="none" stroke="#FEE2E2" stroke-width="1.1" opacity="0.6"/>
+                <g transform="scale(0.86)">
+                  <polygon points="-4,-34 4,-34 6,10 0,20 -6,10" fill="#FFFFFF"/>
+                  <path d="M -30 24 L -12 16 L 0 26 L 14 14 L 30 24" fill="none" stroke="#FDE047" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+                </g>
+              </g>
+
+              <!-- G7: S5-2 心臓突き -->
+              <g id="Icon_S5_HeartPierce" class="skill-node" data-skill="heart" transform="translate(255.6, 720)">
+                <circle cx="0" cy="0" r="56" fill="url(#grad-greatsword)" stroke="#FCA5A5" stroke-width="3"/>
+                <circle cx="0" cy="0" r="49" fill="none" stroke="#FEE2E2" stroke-width="1.1" opacity="0.6"/>
+                <g transform="scale(0.86)">
+                  <circle cx="6" cy="0" r="18" fill="none" stroke="#FCA5A5" stroke-width="3"/>
+                  <circle cx="6" cy="0" r="7" fill="#FDE047"/>
+                  <polygon points="-34,-4 24,-4 34,0 24,4 -34,4" fill="#FFFFFF"/>
+                </g>
+              </g>
+
+              <!-- G8: S5-3 ウィンドスラッシュ -->
+              <g id="Icon_S5_WindSlash" class="skill-node" data-skill="wind" transform="translate(215.2, 491)">
+                <circle cx="0" cy="0" r="56" fill="url(#grad-greatsword)" stroke="#FCD34D" stroke-width="3.5"/>
+                <circle cx="0" cy="0" r="49" fill="none" stroke="#FEF3C7" stroke-width="1.2" opacity="0.7"/>
+                <g transform="scale(0.86)">
+                  <path d="M -28 16 C -14 -20, 16 -28, 30 -24 C 14 -12, 2 4, -10 26 Z" fill="#FFFFFF"/>
+                  <path d="M -22 28 C -4 4, 14 -6, 32 -4" fill="none" stroke="#FDE047" stroke-width="3.5" stroke-linecap="round"/>
+                </g>
+              </g>
+
+              <!-- G9: ULT 必死の一撃 -->
+              <g id="Icon_ULT_DesperateStrike" class="skill-node" data-skill="ult" transform="translate(331.4, 289.6)">
+                <circle cx="0" cy="0" r="56" fill="url(#grad-ult)" stroke="#FCD34D" stroke-width="3.5"/>
+                <circle cx="0" cy="0" r="49" fill="none" stroke="#EDE9FE" stroke-width="1.2" opacity="0.7"/>
+                <g transform="scale(0.86)">
+                  <polygon points="0,-34 7,-10 32,-10 12,4 20,28 0,14 -20,28 -12,4 -32,-10 -7,-10" fill="#FDE047" opacity="0.9"/>
+                  <polygon points="-4,-28 4,-28 6,16 0,24 -6,16" fill="#FFFFFF"/>
+                </g>
+              </g>
+            </g>
+            <g id="Layer_Labels_Halo" font-family="'Yu Gothic UI', 'Meiryo', sans-serif"><text x="550" y="114" text-anchor="middle" font-size="22" font-weight="700" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" class="label-halo">S1 スピニングスラッシュ</text><text x="550" y="138" text-anchor="middle" font-size="16" font-weight="600" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" class="label-halo">後ろ構えで高速化</text><text x="800" y="194" text-anchor="middle" font-size="22" font-weight="700" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" class="label-halo">S2 ライジングスマッシュ</text><text x="800" y="218" text-anchor="middle" font-size="16" font-weight="600" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" class="label-halo">前構えで高速化 / ルーンでチャージ可</text><text x="875" y="376" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" class="label-halo">S3 / 構えで変化</text><text x="932" y="439" text-anchor="start" font-size="18" font-weight="700" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" class="label-halo">ショルダーアタック</text><text x="932" y="460" text-anchor="start" font-size="14" font-weight="600" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" class="label-halo">▲ 後ろ構え（突進）</text><text x="932" y="535" text-anchor="start" font-size="18" font-weight="700" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" class="label-halo">ストンプ</text><text x="932" y="556" text-anchor="start" font-size="14" font-weight="600" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" class="label-halo">▼ 前構え（範囲制圧）</text><text x="844.4" y="804" text-anchor="middle" font-size="22" font-weight="700" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" class="label-halo">S4 斬り下ろし</text><text x="844.4" y="828" text-anchor="middle" font-size="16" font-weight="600" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" class="label-halo">後ろ→前構えへ遷移 / ルーンでチャージ可</text><text x="686" y="954" text-anchor="middle" font-size="22" font-weight="700" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" class="label-halo">S5-0 生気爆発</text><text x="686" y="978" text-anchor="middle" font-size="16" font-weight="600" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" class="label-halo">大剣術 / テンポ0・最大供給</text><text x="414" y="954" text-anchor="middle" font-size="22" font-weight="700" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" class="label-halo">S5-1 ランドスラッシュ</text><text x="414" y="978" text-anchor="middle" font-size="16" font-weight="600" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" class="label-halo">大剣術 / テンポ1 / チャージ可</text><text x="255.6" y="804" text-anchor="middle" font-size="22" font-weight="700" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" class="label-halo">S5-2 心臓突き</text><text x="255.6" y="828" text-anchor="middle" font-size="16" font-weight="600" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" class="label-halo">大剣術 / テンポ2・被ダメ増 / チャージ可</text><text x="215.2" y="575" text-anchor="middle" font-size="22" font-weight="700" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" class="label-halo">S5-3 ウィンドスラッシュ</text><text x="215.2" y="599" text-anchor="middle" font-size="16" font-weight="600" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" class="label-halo">大剣術 / テンポ3 主力 / チャージ可</text><text x="300" y="194" text-anchor="middle" font-size="22" font-weight="700" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" class="label-halo">ULT 必死の一撃</text><text x="300" y="218" text-anchor="middle" font-size="16" font-weight="600" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" class="label-halo">究極技 / テンポ最大バースト</text></g>
+
+
+            <!-- Labels -->
+            <g id="Layer_Labels" font-family="'Yu Gothic UI', 'Meiryo', sans-serif">
+              <text class="label-main" x="550" y="114" text-anchor="middle" font-size="22" font-weight="700" fill="#0F172A">S1 スピニングスラッシュ</text>
+              <text x="550" y="138" text-anchor="middle" font-size="16" font-weight="600" fill="#2563EB">後ろ構えで高速化</text>
+
+              <text class="label-main" x="800" y="194" text-anchor="middle" font-size="22" font-weight="700" fill="#0F172A">S2 ライジングスマッシュ</text>
+              <text x="800" y="218" text-anchor="middle" font-size="16" font-weight="600" fill="#2563EB">前構えで高速化 / ルーンでチャージ可</text>
+
+              <text x="875" y="376" text-anchor="middle" font-size="17" font-weight="700" fill="#2563EB">S3 / 構えで変化</text>
+              <text class="label-main" x="932" y="439" text-anchor="start" font-size="18" font-weight="700" fill="#0F172A">ショルダーアタック</text>
+              <text x="932" y="460" text-anchor="start" font-size="14" font-weight="600" fill="#2563EB">▲ 後ろ構え（突進）</text>
+              <text class="label-main" x="932" y="535" text-anchor="start" font-size="18" font-weight="700" fill="#0F172A">ストンプ</text>
+              <text x="932" y="556" text-anchor="start" font-size="14" font-weight="600" fill="#2563EB">▼ 前構え（範囲制圧）</text>
+
+              <text class="label-main" x="844.4" y="804" text-anchor="middle" font-size="22" font-weight="700" fill="#0F172A">S4 斬り下ろし</text>
+              <text x="844.4" y="828" text-anchor="middle" font-size="16" font-weight="600" fill="#2563EB">後ろ→前構えへ遷移 / ルーンでチャージ可</text>
+
+              <text class="label-main" x="686" y="954" text-anchor="middle" font-size="22" font-weight="700" fill="#0F172A">S5-0 生気爆発</text>
+              <text x="686" y="978" text-anchor="middle" font-size="16" font-weight="600" fill="#EA580C">大剣術 / テンポ0・最大供給</text>
+
+              <text class="label-main" x="414" y="954" text-anchor="middle" font-size="22" font-weight="700" fill="#0F172A">S5-1 ランドスラッシュ</text>
+              <text x="414" y="978" text-anchor="middle" font-size="16" font-weight="600" fill="#DC2626">大剣術 / テンポ1 / チャージ可</text>
+
+              <text class="label-main" x="255.6" y="804" text-anchor="middle" font-size="22" font-weight="700" fill="#0F172A">S5-2 心臓突き</text>
+              <text x="255.6" y="828" text-anchor="middle" font-size="16" font-weight="600" fill="#DC2626">大剣術 / テンポ2・被ダメ増 / チャージ可</text>
+
+              <text class="label-main" x="215.2" y="575" text-anchor="middle" font-size="22" font-weight="700" fill="#0F172A">S5-3 ウィンドスラッシュ</text>
+              <text x="215.2" y="599" text-anchor="middle" font-size="16" font-weight="600" fill="#DC2626">大剣術 / テンポ3 主力 / チャージ可</text>
+
+              <text class="label-main" x="300" y="194" text-anchor="middle" font-size="22" font-weight="700" fill="#0F172A">ULT 必死の一撃</text>
+              <text x="300" y="218" text-anchor="middle" font-size="16" font-weight="600" fill="#7C3AED">究極技 / テンポ最大バースト</text>
+
+              <g id="CT_Badges" font-family="'Yu Gothic UI', 'Meiryo', sans-serif">
+                <rect x="570" y="158" width="52" height="24" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="2" />
+                <text x="596" y="175" text-anchor="middle" font-size="14" font-weight="700" fill="#1D4ED8" stroke="none">CT4</text>
+                <rect x="787" y="238" width="58" height="24" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="2" />
+                <text x="816" y="255" text-anchor="middle" font-size="14" font-weight="700" fill="#1D4ED8" stroke="none">CT12</text>
+                <rect x="932" y="469" width="66" height="24" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="2" />
+                <text x="965" y="486" text-anchor="middle" font-size="14" font-weight="700" fill="#1D4ED8" stroke="none">CT7.5</text>
+                <rect x="932" y="565" width="66" height="24" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="2" />
+                <text x="965" y="582" text-anchor="middle" font-size="14" font-weight="700" fill="#1D4ED8" stroke="none">CT7.5</text>
+                <rect x="869" y="674" width="66" height="24" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="2" />
+                <text x="902" y="691" text-anchor="middle" font-size="14" font-weight="700" fill="#1D4ED8" stroke="none">CT3.5</text>
+                <rect x="685" y="886" width="74" height="24" rx="12" fill="#FFFFFF" stroke="#EA580C" stroke-width="2" />
+                <text x="722" y="903" text-anchor="middle" font-size="14" font-weight="700" fill="#C2410C" stroke="none">CT32.4</text>
+                <rect x="352" y="886" width="52" height="24" rx="12" fill="#FFFFFF" stroke="#DC2626" stroke-width="2" />
+                <text x="378" y="903" text-anchor="middle" font-size="14" font-weight="700" fill="#B91C1C" stroke="none">CT4</text>
+                <rect x="176" y="674" width="52" height="24" rx="12" fill="#FFFFFF" stroke="#DC2626" stroke-width="2" />
+                <text x="202" y="691" text-anchor="middle" font-size="14" font-weight="700" fill="#B91C1C" stroke="none">CT4</text>
+                <rect x="138" y="440" width="52" height="24" rx="12" fill="#FFFFFF" stroke="#DC2626" stroke-width="2" />
+                <text x="164" y="457" text-anchor="middle" font-size="14" font-weight="700" fill="#B91C1C" stroke="none">CT4</text>
+                <rect x="247" y="238" width="70" height="24" rx="12" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2" />
+                <text x="282" y="255" text-anchor="middle" font-size="14" font-weight="700" fill="#6D28D9" stroke="none">CTなし</text>
+              </g>
+
+              <g id="Legend" transform="translate(36, 988)">
+                <rect id="legendBox" x="0" y="0" width="336" height="90" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2"/>
+                <line x1="16" y1="21" x2="48" y2="21" stroke="#2563EB" stroke-width="3"/>
+                <text class="legend-text" x="58" y="26" font-size="16" font-weight="600" fill="#334155">構え連携（前・後ろ切替）</text>
+                <line x1="16" y1="45" x2="48" y2="45" stroke="#D97706" stroke-width="3"/>
+                <text class="legend-text" x="58" y="50" font-size="16" font-weight="600" fill="#334155">戦闘テンポ蓄積 → 大剣術消費</text>
+                <line x1="16" y1="69" x2="48" y2="69" stroke="#DC2626" stroke-width="3"/>
+                <text class="legend-text" x="58" y="74" font-size="16" font-weight="600" fill="#334155">火力・デバフ・追加発動シナジー</text>
+              </g>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Detail Side Panel -->
+      <aside class="lg:col-span-4 space-y-3">
+        <div id="detailCard" class="bg-[var(--card)] border border-[var(--card-border)] rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <span id="detailBadge" class="px-2 py-0.5 rounded text-xs font-semibold bg-[var(--accent)] text-[var(--foreground)]">概要</span>
+            <span id="detailPos" class="text-xs text-[var(--muted-foreground)]">コンパクト9グループ</span>
+          </div>
+          <h2 id="detailTitle" class="text-base font-bold">スキルアイコンをクリックして詳細を確認</h2>
+          <p id="detailDesc" class="text-xs leading-relaxed text-[var(--muted-foreground)]">
+            周辺と中央の距離を詰めたコンパクト配置（1100×1100 / 半径340）です。アイコンをクリックすると関連する相関矢印だけがハイライトされます。
+          </p>
+          <div id="detailLinksBox" class="pt-2 border-t border-[var(--border)] space-y-1.5 hidden">
+            <div class="text-xs font-semibold">主な相関・連携</div>
+            <ul id="detailLinks" class="text-xs text-[var(--muted-foreground)] space-y-1 list-disc pl-4"></ul>
+          </div>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--card-border)] rounded-xl p-4 space-y-2 text-xs">
+          <div class="font-semibold">コンパクト版のポイント</div>
+          <ul class="text-[var(--muted-foreground)] space-y-1.5 list-disc pl-4 leading-relaxed">
+            <li>配置半径を <code>475 → 340</code> へ縮め、中央ハブと周辺アイコンの距離感をギュッと引き締めました。</li>
+            <li><strong>S1 → S2 → S3(上下2円) → S4 → S5(0/1/2/3) → ULT</strong> の9グループ構成を維持しています。</li>
+            <li>「書き込み用ベース（矢印なし）」へ切り替えてSVG保存すれば、中央の空き空間に手描きで相関図を書き込めます。</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    const SKILL_DATA = {
+      spinning: {
+        badge: "グループ1 / スキル1",
+        pos: "12時位置 / 後ろ構え",
+        title: "スピニングスラッシュ",
+        desc: "周囲の敵を巻き込んで斬りつける範囲スキル。剣を「後ろ」に構えていると発動が高速化し、戦闘テンポを素早く蓄積できます。",
+        links: [
+          "S4 斬り下ろし（後ろ構え維持でスムーズに連携）",
+          "中央ハブ：戦闘テンポを蓄積"
+        ]
+      },
+      rising: {
+        badge: "グループ2 / スキル2",
+        pos: "約1時40分位置 / 前構え",
+        title: "ライジングスマッシュ",
+        desc: "敵を空中に打ち上げる斬り上げ攻撃。剣を「前」に構えていると素早く発動でき、テンポ蓄積とブレイク削りに貢献します。",
+        links: [
+          "S4 斬り下ろしから前構え移行で高速発動",
+          "中央ハブ：戦闘テンポを蓄積"
+        ]
+      },
+      shoulder: {
+        badge: "グループ3（上） / スキル3",
+        pos: "約2時40分位置 / 後ろ構え",
+        title: "ショルダーアタック",
+        desc: "敵へ素早く接近して体当たりを仕掛ける突進スキル。後ろ構え時に発動し、前構え時は下の「ストンプ」に切り替わります。",
+        links: [
+          "ストンプ（下の円）と同一スキル枠：構えの前後で上下切替"
+        ]
+      },
+      stomp: {
+        badge: "グループ3（下） / スキル3",
+        pos: "約2時40分位置 / 前構え",
+        title: "ストンプ",
+        desc: "地面を踏みつけて周囲に範囲ダメージを与えつつ戦闘テンポを上昇させる制圧スキル。前構え時に上の「ショルダーアタック」から切り替わります。",
+        links: [
+          "ショルダーアタック（上の円）と同一スキル枠：前構えで変化",
+          "中央ハブ：戦闘テンポを蓄積"
+        ]
+      },
+      slashdown: {
+        badge: "グループ4 / スキル4",
+        pos: "4時位置 / 後ろ→前",
+        title: "斬り下ろし",
+        desc: "重い大剣で縦に斬り伏せる攻撃。後ろ構えで発動すると速く、使用後は剣を「前」に構えるため、前構えスキルへの橋渡し役になります。",
+        links: [
+          "S2 ライジングスマッシュ / S3下 ストンプへ前構え連携",
+          "中央ハブ：戦闘テンポを蓄積"
+        ]
+      },
+      vitality: {
+        badge: "グループ5 / スキル5-0",
+        pos: "約5時20分位置 / テンポ0",
+        title: "生気爆発",
+        desc: "戦闘テンポが0のときに5番スキルから発動できる派生（狂戦士+ルーン等）。一定時間の「猛攻」バフ（速度・会心強化）と同時に戦闘テンポを即座に最大までチャージします。",
+        links: [
+          "中央ハブ：テンポ0から即座に最大まで供給",
+          "S5-3 ウィンドスラッシュ（猛攻バフ＋最大テンポで即連携）"
+        ]
+      },
+      land: {
+        badge: "グループ6 / スキル5-1",
+        pos: "約6時40分位置 / テンポ1",
+        title: "ランドスラッシュ",
+        desc: "戦闘テンポ1段階で真価を発揮する大剣術。地面を抉り前方の敵をノックバックさせ、破片で範囲ダメージを与えます。",
+        links: [
+          "中央ハブから戦闘テンポ1を消費して発動"
+        ]
+      },
+      heart: {
+        badge: "グループ7 / スキル5-2",
+        pos: "8時位置 / テンポ2",
+        title: "心臓突き",
+        desc: "敵の急所を貫く一撃。最大チャージで「破裂」持続ダメージと被ダメージ増加デバフを長時間付与し、火力底上げの起点になります。",
+        links: [
+          "S5-3 ウィンドスラッシュ（デバフ中の敵へ追加発動シナジー）",
+          "中央ハブから戦闘テンポ2を消費して発動"
+        ]
+      },
+      wind: {
+        badge: "グループ8 / スキル5-3",
+        pos: "約9時20分位置 / テンポ3",
+        title: "ウィンドスラッシュ",
+        desc: "最大テンポ（3段階）を消費して放つ大剣戦士の主力バーストスキル。生気爆発・心臓突き・究極技と合わせて最大の火力を発揮します。",
+        links: [
+          "S5-0 生気爆発：テンポ0から即最大供給＆猛攻バフ連携",
+          "S5-2 心臓突き：被ダメ増加＆ノーチャージ追加発動シナジー",
+          "ULT 必死の一撃：テンポ最大＋猛攻バフからの高火力連携"
+        ]
+      },
+      ult: {
+        badge: "グループ9 / 究極技",
+        pos: "約10時40分位置 / ULT",
+        title: "必死の一撃",
+        desc: "戦闘テンポ最大・猛攻バフを伴う強力なアルティメットスキル。開幕やバーストタイミングにウィンドスラッシュ等へ繋ぎます。",
+        links: [
+          "S5-3 ウィンドスラッシュ（最大火力バースト連携）",
+          "中央ハブ：戦闘テンポ最大供給"
+        ]
+      },
+      hub: {
+        badge: "コアシステム",
+        pos: "中央ハブ",
+        title: "戦闘テンポ（0〜3）＆ 構え",
+        desc: "S1〜S4・ULT・S5-0(生気爆発)で「戦闘テンポ」を最大3段階まで蓄積し、S5-1〜3（大剣術）で消費して放つ中核システムです。",
+        links: [
+          "S1〜S4・S5-0・ULT → テンポ蓄積",
+          "テンポ消費 → S5-1(1) / S5-2(2) / S5-3(3)"
+        ]
+      }
+    };
+
+    const chkStance = document.getElementById("chkStance");
+    const chkTempo = document.getElementById("chkTempo");
+    const chkSynergy = document.getElementById("chkSynergy");
+    const chkGuides = document.getElementById("chkGuides");
+
+    const relStance = document.getElementById("Rel_Stance");
+    const relTempo = document.getElementById("Rel_Tempo");
+    const relSynergy = document.getElementById("Rel_Synergy");
+    const layerGuides = document.getElementById("Layer_Guides");
+
+    const btnModeFull = document.getElementById("btnModeFull");
+    const btnModeBlank = document.getElementById("btnModeBlank");
+    const btnCanvasBg = document.getElementById("btnCanvasBg");
+    const btnDownloadSvg = document.getElementById("btnDownloadSvg");
+    const btnResetSelect = document.getElementById("btnResetSelect");
+
+    let isDarkCanvas = false;
+    let selectedSkill = null;
+
+    function syncLayers() {
+      relStance.style.display = chkStance.checked ? "" : "none";
+      relTempo.style.display = chkTempo.checked ? "" : "none";
+      relSynergy.style.display = chkSynergy.checked ? "" : "none";
+      layerGuides.style.display = chkGuides.checked ? "" : "none";
+    }
+
+    [chkStance, chkTempo, chkSynergy, chkGuides].forEach(el => {
+      el.addEventListener("change", syncLayers);
+    });
+
+    btnModeFull.addEventListener("click", () => {
+      chkStance.checked = chkTempo.checked = chkSynergy.checked = chkGuides.checked = true;
+      syncLayers();
+      btnModeFull.className = "px-3 py-1.5 rounded-md text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] border border-[var(--border)] cursor-pointer";
+      btnModeBlank.className = "px-3 py-1.5 rounded-md text-xs font-semibold bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] cursor-pointer";
+    });
+
+    btnModeBlank.addEventListener("click", () => {
+      chkStance.checked = chkTempo.checked = chkSynergy.checked = false;
+      chkGuides.checked = true;
+      syncLayers();
+      clearSelection();
+      btnModeBlank.className = "px-3 py-1.5 rounded-md text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] border border-[var(--border)] cursor-pointer";
+      btnModeFull.className = "px-3 py-1.5 rounded-md text-xs font-semibold bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] cursor-pointer";
+    });
+
+    btnCanvasBg.addEventListener("click", () => {
+      isDarkCanvas = !isDarkCanvas;
+      const bgRect = document.getElementById("bgRect");
+      const titleText = document.getElementById("titleText");
+      const subtitleText = document.getElementById("subtitleText");
+      const legendBox = document.getElementById("legendBox");
+      const s3Capsule = document.getElementById("s3Capsule");
+      const radialLines = document.getElementById("radialLines");
+      const labelMains = document.querySelectorAll(".label-main");
+      const labelHalos = document.querySelectorAll(".label-halo");
+      const legendTexts = document.querySelectorAll(".legend-text");
+
+      if (isDarkCanvas) {
+        bgRect.setAttribute("fill", "#0F172A");
+        titleText.setAttribute("fill", "#F8FAFC");
+        subtitleText.setAttribute("fill", "#94A3B8");
+        legendBox.setAttribute("fill", "#1E293B");
+        legendBox.setAttribute("stroke", "#334155");
+        s3Capsule.setAttribute("fill", "#1E3A8A");
+        s3Capsule.setAttribute("fill-opacity", "0.28");
+        radialLines.setAttribute("stroke", "#1E293B");
+        labelMains.forEach(t => t.setAttribute("fill", "#F1F5F9"));
+        labelHalos.forEach(t => { t.setAttribute("fill", "#0F172A"); t.setAttribute("stroke", "#0F172A"); });
+        legendTexts.forEach(t => t.setAttribute("fill", "#CBD5E1"));
+        btnCanvasBg.textContent = "キャンバス: ダーク";
+      } else {
+        bgRect.setAttribute("fill", "#FFFFFF");
+        titleText.setAttribute("fill", "#0F172A");
+        subtitleText.setAttribute("fill", "#64748B");
+        legendBox.setAttribute("fill", "#F8FAFC");
+        legendBox.setAttribute("stroke", "#E2E8F0");
+        s3Capsule.setAttribute("fill", "#EFF6FF");
+        s3Capsule.setAttribute("fill-opacity", "0.55");
+        radialLines.setAttribute("stroke", "#F1F5F9");
+        labelMains.forEach(t => t.setAttribute("fill", "#0F172A"));
+        labelHalos.forEach(t => { t.setAttribute("fill", "#FFFFFF"); t.setAttribute("stroke", "#FFFFFF"); });
+        legendTexts.forEach(t => t.setAttribute("fill", "#334155"));
+        btnCanvasBg.textContent = "キャンバス: 白地";
+      }
+    });
+
+    function selectSkill(key) {
+      if (selectedSkill === key) {
+        clearSelection();
+        return;
+      }
+      selectedSkill = key;
+      btnResetSelect.classList.remove("hidden");
+
+      const data = SKILL_DATA[key];
+      if (data) {
+        document.getElementById("detailBadge").textContent = data.badge;
+        document.getElementById("detailPos").textContent = data.pos;
+        document.getElementById("detailTitle").textContent = data.title;
+        document.getElementById("detailDesc").textContent = data.desc;
+        const linksBox = document.getElementById("detailLinksBox");
+        const linksList = document.getElementById("detailLinks");
+        linksList.innerHTML = "";
+        data.links.forEach(item => {
+          const li = document.createElement("li");
+          li.textContent = item;
+          linksList.appendChild(li);
+        });
+        linksBox.classList.remove("hidden");
+      }
+
+      const paths = document.querySelectorAll(".rel-path");
+      const connectedNodes = new Set([key]);
+      paths.forEach(p => {
+        const nodes = (p.dataset.nodes || "").split(",");
+        if (nodes.includes(key)) {
+          p.classList.remove("dimmed");
+          p.classList.add("highlighted");
+          nodes.forEach(n => connectedNodes.add(n));
+        } else {
+          p.classList.add("dimmed");
+          p.classList.remove("highlighted");
+        }
+      });
+
+      document.querySelectorAll("    :root {
+      --background: #F8FAFC;
+      --foreground: #0F172A;
+      --card: #FFFFFF;
+      --card-border: #E2E8F0;
+      --border: #CBD5E1;
+      --muted-foreground: #475569;
+      --primary: #2563EB;
+      --primary-foreground: #FFFFFF;
+      --accent: #F1F5F9;
+      --link: #2563EB;
+    }
+    .skill-node").forEach(node => {
+        if (connectedNodes.has(node.dataset.skill)) {
+          node.classList.remove("dimmed");
+        } else {
+          node.classList.add("dimmed");
+        }
+      });
+    }
+
+    function clearSelection() {
+      selectedSkill = null;
+      btnResetSelect.classList.add("hidden");
+      document.querySelectorAll(".rel-path").forEach(p => p.classList.remove("dimmed", "highlighted"));
+      document.querySelectorAll("    :root {
+      --background: #F8FAFC;
+      --foreground: #0F172A;
+      --card: #FFFFFF;
+      --card-border: #E2E8F0;
+      --border: #CBD5E1;
+      --muted-foreground: #475569;
+      --primary: #2563EB;
+      --primary-foreground: #FFFFFF;
+      --accent: #F1F5F9;
+      --link: #2563EB;
+    }
+    .skill-node").forEach(n => n.classList.remove("dimmed"));
+      document.getElementById("detailBadge").textContent = "概要";
+      document.getElementById("detailPos").textContent = "コンパクト9グループ";
+      document.getElementById("detailTitle").textContent = "スキルアイコンをクリックして詳細を確認";
+      document.getElementById("detailDesc").textContent =
+        "周辺と中央の距離を詰めたコンパクト配置（1100×1100 / 半径340）です。アイコンをクリックすると関連する相関矢印だけがハイライトされます。";
+      document.getElementById("detailLinksBox").classList.add("hidden");
+    }
+
+    document.querySelectorAll("    :root {
+      --background: #F8FAFC;
+      --foreground: #0F172A;
+      --card: #FFFFFF;
+      --card-border: #E2E8F0;
+      --border: #CBD5E1;
+      --muted-foreground: #475569;
+      --primary: #2563EB;
+      --primary-foreground: #FFFFFF;
+      --accent: #F1F5F9;
+      --link: #2563EB;
+    }
+    .skill-node").forEach(node => {
+      node.addEventListener("click", () => selectSkill(node.dataset.skill));
+    });
+    btnResetSelect.addEventListener("click", clearSelection);
+
+    btnDownloadSvg.addEventListener("click", () => {
+      const svgEl = document.getElementById("diagramSvg").cloneNode(true);
+      svgEl.removeAttribute("class");
+      svgEl.setAttribute("width", "1100");
+      svgEl.setAttribute("height", "1100");
+      svgEl.querySelectorAll(".dimmed, .highlighted").forEach(el => {
+        el.classList.remove("dimmed", "highlighted");
+      });
+      const serializer = new XMLSerializer();
+      const svgStr = '<?xml version="1.0" encoding="UTF-8"?>\n' + serializer.serializeToString(svgEl);
+      const blob = new Blob([svgStr], { type: "image/svg+xml;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "greatsword_skill_diagram.svg";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+  </script>
+</body>
+</html>
