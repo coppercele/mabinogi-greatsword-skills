@@ -271,7 +271,7 @@
     <text x="414" y="954" text-anchor="middle" font-size="22" font-weight="700" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">S5-1 ランドスラッシュ</text>
     <text x="414" y="978" text-anchor="middle" font-size="16" font-weight="600" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">大剣術 / テンポ1 / チャージ可</text>
     <text x="255.6" y="804" text-anchor="middle" font-size="22" font-weight="700" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">S5-2 心臓突き</text>
-    <text x="255.6" y="828" text-anchor="middle" font-size="16" font-weight="600" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">大剣術 / テンポ2・被ダメ増 / チャージ可</text>
+    <text x="255.6" y="828" text-anchor="middle" font-size="16" font-weight="600" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">大剣術 / テンポ2・デバフ / チャージ可</text>
     <text x="215.2" y="575" text-anchor="middle" font-size="22" font-weight="700" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">S5-3 ウィンドスラッシュ</text>
     <text x="215.2" y="599" text-anchor="middle" font-size="16" font-weight="600" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">大剣術 / テンポ3 主力 / チャージ可</text>
     <text x="300" y="194" text-anchor="middle" font-size="22" font-weight="700" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">ULT 必死の一撃</text>
@@ -301,7 +301,7 @@
     <text x="414" y="978" text-anchor="middle" font-size="16" font-weight="600" fill="#DC2626">大剣術 / テンポ1 / チャージ可</text>
     <!-- G7: +150 deg -->
     <text x="255.6" y="804" text-anchor="middle" font-size="22" font-weight="700" fill="#0F172A">S5-2 心臓突き</text>
-    <text x="255.6" y="828" text-anchor="middle" font-size="16" font-weight="600" fill="#DC2626">大剣術 / テンポ2・被ダメ増 / チャージ可</text>
+    <text x="255.6" y="828" text-anchor="middle" font-size="16" font-weight="600" fill="#DC2626">大剣術 / テンポ2・デバフ / チャージ可</text>
     <!-- G8: +190 deg -->
     <text x="215.2" y="575" text-anchor="middle" font-size="22" font-weight="700" fill="#0F172A">S5-3 ウィンドスラッシュ</text>
     <text x="215.2" y="599" text-anchor="middle" font-size="16" font-weight="600" fill="#DC2626">大剣術 / テンポ3 主力 / チャージ可</text>
