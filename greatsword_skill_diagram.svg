@@ -137,7 +137,7 @@
       <!-- ULT 必死の一撃 -> S5-3 ウィンドスラッシュ -->
       <path d="M 296.0 340.0 Q 250.0 390.0 235.2 424.6" fill="none" stroke="#DC2626" stroke-width="2.6" stroke-linecap="round" />
       <polygon points="232.0,432.0 232.1,417.9 235.7,423.3 242.2,422.2" fill="#DC2626" stroke="none" />
-      <!-- S4 斬り下ろし -> S5-2 心臓突き -->
+      <!-- S4 スラッシュ -> S5-2 心臓突き -->
       <path d="M 784.0 742.0 Q 550.0 816.0 325.6 744.4" fill="none" stroke="#DC2626" stroke-width="2.8" stroke-linecap="round" />
       <polygon points="318.0,742.0 332.1,740.7 327.1,744.9 328.7,751.2" fill="#DC2626" stroke="none" />
       <g font-family="'Yu Gothic UI', 'Meiryo', sans-serif">
@@ -195,7 +195,7 @@
         </g>
       </g>
     </g>
-    <!-- Group 4: S4 斬り下ろし (844.4, 720) r=56 -->
+    <!-- Group 4: S4 スラッシュ (844.4, 720) r=56 -->
     <g id="Icon_S4_SlashDown" transform="translate(844.4, 720)">
       <circle cx="0" cy="0" r="56" fill="url(#grad-basic)" stroke="#93C5FD" stroke-width="3" />
       <circle cx="0" cy="0" r="49" fill="none" stroke="#DBEAFE" stroke-width="1.1" opacity="0.6" />
@@ -264,7 +264,7 @@
     <text x="932" y="460" text-anchor="start" font-size="14" font-weight="600" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">▲ 後ろ構え（突進）</text>
     <text x="932" y="535" text-anchor="start" font-size="18" font-weight="700" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">ストンプ</text>
     <text x="932" y="556" text-anchor="start" font-size="14" font-weight="600" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">▼ 前構え（範囲制圧）</text>
-    <text x="844.4" y="804" text-anchor="middle" font-size="22" font-weight="700" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">S4 斬り下ろし</text>
+    <text x="844.4" y="804" text-anchor="middle" font-size="22" font-weight="700" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">S4 スラッシュ</text>
     <text x="844.4" y="828" text-anchor="middle" font-size="16" font-weight="600" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">後ろ→前構えへ遷移 / ルーンでチャージ可</text>
     <text x="686" y="954" text-anchor="middle" font-size="22" font-weight="700" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">S5-0 生気爆発</text>
     <text x="686" y="978" text-anchor="middle" font-size="16" font-weight="600" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">大剣術 / テンポ0・最大供給</text>
@@ -291,7 +291,7 @@
     <text x="932" y="535" text-anchor="start" font-size="18" font-weight="700" fill="#0F172A">ストンプ</text>
     <text x="932" y="556" text-anchor="start" font-size="14" font-weight="600" fill="#2563EB">▼ 前構え（範囲制圧）</text>
     <!-- G4: +30 deg -->
-    <text x="844.4" y="804" text-anchor="middle" font-size="22" font-weight="700" fill="#0F172A">S4 斬り下ろし</text>
+    <text x="844.4" y="804" text-anchor="middle" font-size="22" font-weight="700" fill="#0F172A">S4 スラッシュ</text>
     <text x="844.4" y="828" text-anchor="middle" font-size="16" font-weight="600" fill="#2563EB">後ろ→前構えへ遷移 / ルーンでチャージ可</text>
     <!-- G5: +70 deg -->
     <text x="686" y="954" text-anchor="middle" font-size="22" font-weight="700" fill="#0F172A">S5-0 生気爆発</text>
@@ -322,7 +322,7 @@
       <!-- S3下 ストンプ -->
       <rect x="932" y="565" width="66" height="24" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="2" />
       <text x="965" y="582" text-anchor="middle" font-size="14" font-weight="700" fill="#1D4ED8" stroke="none">CT7.5</text>
-      <!-- S4 斬り下ろし -->
+      <!-- S4 スラッシュ -->
       <rect x="869" y="674" width="66" height="24" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="2" />
       <text x="902" y="691" text-anchor="middle" font-size="14" font-weight="700" fill="#1D4ED8" stroke="none">CT3.5</text>
       <!-- S5-0 生気爆発 -->
