@@ -28,31 +28,8 @@
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
   <div class="max-w-7xl mx-auto px-4 py-5 space-y-4">
     <!-- Header -->
-    <header class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[var(--border)]">
-      <div>
-        <h1 class="text-lg font-bold tracking-tight">マビノギモバイル「大剣戦士」アクティブ＋究極技 相関図（コンパクト版）</h1>
-        <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
-          周辺アイコンと中央ハブを近づけて全体を引き締めた9グループ配置（R=340 / 1100×1100）。クリックで詳細・関連線ハイライト、SVGダウンロードが可能です。
-        </p>
-      </div>
-      <div class="flex flex-wrap items-center gap-2">
-        <button id="btnModeFull" type="button"
-          class="px-3 py-1.5 rounded-md text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] border border-[var(--border)] cursor-pointer">
-          相関図プレビュー
-        </button>
-        <button id="btnModeBlank" type="button"
-          class="px-3 py-1.5 rounded-md text-xs font-semibold bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] cursor-pointer">
-          書き込み用ベース（矢印なし）
-        </button>
-        <button id="btnCanvasBg" type="button"
-          class="px-3 py-1.5 rounded-md text-xs font-medium bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] cursor-pointer">
-          キャンバス: 白地
-        </button>
-        <button id="btnDownloadSvg" type="button"
-          class="px-3 py-1.5 rounded-md text-xs font-semibold bg-[var(--accent)] text-[var(--foreground)] border border-[var(--border)] cursor-pointer">
-          SVGをダウンロード
-        </button>
-      </div>
+    <header class="pb-3 border-b border-[var(--border)]">
+      <h1 class="text-lg font-bold tracking-tight">マビノギモバイル「大剣戦士」アクティブ＋究極技 相関図（コンパクト版）</h1>
     </header>
 
     <!-- Layer Toggles -->
@@ -82,10 +59,10 @@
       </button>
     </section>
 
-    <!-- Main Grid -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+    <!-- Main Stack -->
+    <div class="space-y-4">
       <!-- SVG Canvas -->
-      <div class="lg:col-span-8 bg-[var(--card)] border border-[var(--card-border)] rounded-xl p-2 sm:p-4 overflow-hidden">
+      <div class="bg-[var(--card)] border border-[var(--card-border)] rounded-xl p-2 sm:p-4 overflow-hidden">
         <div class="w-full max-w-[720px] mx-auto">
           <svg id="diagramSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 1100" class="w-full h-auto rounded-lg shadow-sm">
             <defs>
@@ -331,32 +308,21 @@
         </div>
       </div>
 
-      <!-- Detail Side Panel -->
-      <aside class="lg:col-span-4 space-y-3">
-        <div id="detailCard" class="bg-[var(--card)] border border-[var(--card-border)] rounded-xl p-4 space-y-3">
-          <div class="flex items-center justify-between">
-            <span id="detailBadge" class="px-2 py-0.5 rounded text-xs font-semibold bg-[var(--accent)] text-[var(--foreground)]">概要</span>
-            <span id="detailPos" class="text-xs text-[var(--muted-foreground)]">コンパクト9グループ</span>
-          </div>
-          <h2 id="detailTitle" class="text-base font-bold">スキルアイコンをクリックして詳細を確認</h2>
-          <p id="detailDesc" class="text-xs leading-relaxed text-[var(--muted-foreground)]">
-            周辺と中央の距離を詰めたコンパクト配置（1100×1100 / 半径340）です。アイコンをクリックすると関連する相関矢印だけがハイライトされます。
-          </p>
-          <div id="detailLinksBox" class="pt-2 border-t border-[var(--border)] space-y-1.5 hidden">
-            <div class="text-xs font-semibold">主な相関・連携</div>
-            <ul id="detailLinks" class="text-xs text-[var(--muted-foreground)] space-y-1 list-disc pl-4"></ul>
-          </div>
+      <!-- Detail Panel -->
+      <section id="detailCard" class="bg-[var(--card)] border border-[var(--card-border)] rounded-xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <span id="detailBadge" class="px-2 py-0.5 rounded text-xs font-semibold bg-[var(--accent)] text-[var(--foreground)]">概要</span>
+          <span id="detailPos" class="text-xs text-[var(--muted-foreground)]"></span>
         </div>
-
-        <div class="bg-[var(--card)] border border-[var(--card-border)] rounded-xl p-4 space-y-2 text-xs">
-          <div class="font-semibold">コンパクト版のポイント</div>
-          <ul class="text-[var(--muted-foreground)] space-y-1.5 list-disc pl-4 leading-relaxed">
-            <li>配置半径を <code>475 → 340</code> へ縮め、中央ハブと周辺アイコンの距離感をギュッと引き締めました。</li>
-            <li><strong>S1 → S2 → S3(上下2円) → S4 → S5(0/1/2/3) → ULT</strong> の9グループ構成を維持しています。</li>
-            <li>「書き込み用ベース（矢印なし）」へ切り替えてSVG保存すれば、中央の空き空間に手描きで相関図を書き込めます。</li>
-          </ul>
+        <h2 id="detailTitle" class="text-base font-bold">スキルアイコンをクリックして詳細を確認</h2>
+        <p id="detailDesc" class="text-xs leading-relaxed text-[var(--muted-foreground)]">
+          周辺と中央の距離を詰めたコンパクト配置（1100×1100 / 半径340）です。アイコンをクリックすると関連する相関矢印だけがハイライトされます。
+        </p>
+        <div id="detailLinksBox" class="pt-2 border-t border-[var(--border)] space-y-1.5 hidden">
+          <div class="text-xs font-semibold">主な相関・連携</div>
+          <ul id="detailLinks" class="text-xs text-[var(--muted-foreground)] space-y-1 list-disc pl-4"></ul>
         </div>
-      </aside>
+      </section>
     </div>
   </div>
 
@@ -483,13 +449,8 @@
     const relSynergy = document.getElementById("Rel_Synergy");
     const layerGuides = document.getElementById("Layer_Guides");
 
-    const btnModeFull = document.getElementById("btnModeFull");
-    const btnModeBlank = document.getElementById("btnModeBlank");
-    const btnCanvasBg = document.getElementById("btnCanvasBg");
-    const btnDownloadSvg = document.getElementById("btnDownloadSvg");
     const btnResetSelect = document.getElementById("btnResetSelect");
 
-    let isDarkCanvas = false;
     let selectedSkill = null;
 
     function syncLayers() {
@@ -501,63 +462,6 @@
 
     [chkStance, chkTempo, chkSynergy, chkGuides].forEach(el => {
       el.addEventListener("change", syncLayers);
-    });
-
-    btnModeFull.addEventListener("click", () => {
-      chkStance.checked = chkTempo.checked = chkSynergy.checked = chkGuides.checked = true;
-      syncLayers();
-      btnModeFull.className = "px-3 py-1.5 rounded-md text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] border border-[var(--border)] cursor-pointer";
-      btnModeBlank.className = "px-3 py-1.5 rounded-md text-xs font-semibold bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] cursor-pointer";
-    });
-
-    btnModeBlank.addEventListener("click", () => {
-      chkStance.checked = chkTempo.checked = chkSynergy.checked = false;
-      chkGuides.checked = true;
-      syncLayers();
-      clearSelection();
-      btnModeBlank.className = "px-3 py-1.5 rounded-md text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] border border-[var(--border)] cursor-pointer";
-      btnModeFull.className = "px-3 py-1.5 rounded-md text-xs font-semibold bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] cursor-pointer";
-    });
-
-    btnCanvasBg.addEventListener("click", () => {
-      isDarkCanvas = !isDarkCanvas;
-      const bgRect = document.getElementById("bgRect");
-      const titleText = document.getElementById("titleText");
-      const subtitleText = document.getElementById("subtitleText");
-      const legendBox = document.getElementById("legendBox");
-      const s3Capsule = document.getElementById("s3Capsule");
-      const radialLines = document.getElementById("radialLines");
-      const labelMains = document.querySelectorAll(".label-main");
-      const labelHalos = document.querySelectorAll(".label-halo");
-      const legendTexts = document.querySelectorAll(".legend-text");
-
-      if (isDarkCanvas) {
-        bgRect.setAttribute("fill", "#0F172A");
-        titleText.setAttribute("fill", "#F8FAFC");
-        subtitleText.setAttribute("fill", "#94A3B8");
-        legendBox.setAttribute("fill", "#1E293B");
-        legendBox.setAttribute("stroke", "#334155");
-        s3Capsule.setAttribute("fill", "#1E3A8A");
-        s3Capsule.setAttribute("fill-opacity", "0.28");
-        radialLines.setAttribute("stroke", "#1E293B");
-        labelMains.forEach(t => t.setAttribute("fill", "#F1F5F9"));
-        labelHalos.forEach(t => { t.setAttribute("fill", "#0F172A"); t.setAttribute("stroke", "#0F172A"); });
-        legendTexts.forEach(t => t.setAttribute("fill", "#CBD5E1"));
-        btnCanvasBg.textContent = "キャンバス: ダーク";
-      } else {
-        bgRect.setAttribute("fill", "#FFFFFF");
-        titleText.setAttribute("fill", "#0F172A");
-        subtitleText.setAttribute("fill", "#64748B");
-        legendBox.setAttribute("fill", "#F8FAFC");
-        legendBox.setAttribute("stroke", "#E2E8F0");
-        s3Capsule.setAttribute("fill", "#EFF6FF");
-        s3Capsule.setAttribute("fill-opacity", "0.55");
-        radialLines.setAttribute("stroke", "#F1F5F9");
-        labelMains.forEach(t => t.setAttribute("fill", "#0F172A"));
-        labelHalos.forEach(t => { t.setAttribute("fill", "#FFFFFF"); t.setAttribute("stroke", "#FFFFFF"); });
-        legendTexts.forEach(t => t.setAttribute("fill", "#334155"));
-        btnCanvasBg.textContent = "キャンバス: 白地";
-      }
     });
 
     function selectSkill(key) {
@@ -614,10 +518,10 @@
       document.querySelectorAll(".rel-path").forEach(p => p.classList.remove("dimmed", "highlighted"));
       document.querySelectorAll(".skill-node").forEach(n => n.classList.remove("dimmed"));
       document.getElementById("detailBadge").textContent = "概要";
-      document.getElementById("detailPos").textContent = "コンパクト9グループ";
+      document.getElementById("detailPos").textContent = "";
       document.getElementById("detailTitle").textContent = "スキルアイコンをクリックして詳細を確認";
       document.getElementById("detailDesc").textContent =
-        "周辺と中央の距離を詰めたコンパクト配置（1100×1100 / 半径340）です。アイコンをクリックすると関連する相関矢印だけがハイライトされます。";
+        "アイコンをクリックすると関連する相関矢印だけがハイライトされます。";
       document.getElementById("detailLinksBox").classList.add("hidden");
     }
 
@@ -625,27 +529,6 @@
       node.addEventListener("click", () => selectSkill(node.dataset.skill));
     });
     btnResetSelect.addEventListener("click", clearSelection);
-
-    btnDownloadSvg.addEventListener("click", () => {
-      const svgEl = document.getElementById("diagramSvg").cloneNode(true);
-      svgEl.removeAttribute("class");
-      svgEl.setAttribute("width", "1100");
-      svgEl.setAttribute("height", "1100");
-      svgEl.querySelectorAll(".dimmed, .highlighted").forEach(el => {
-        el.classList.remove("dimmed", "highlighted");
-      });
-      const serializer = new XMLSerializer();
-      const svgStr = '<?xml version="1.0" encoding="UTF-8"?>\n' + serializer.serializeToString(svgEl);
-      const blob = new Blob([svgStr], { type: "image/svg+xml;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "greatsword_skill_diagram.svg";
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-    });
   </script>
 </body>
 </html>
